@@ -43,8 +43,14 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
                   .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(b => b.Company).WithMany().HasForeignKey(b => b.CompanyId);
-        });
 
+        });
+        modelBuilder.Entity<BillPaymentDetail>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.Amount).HasColumnType("decimal(18, 4)");
+        });
         modelBuilder.Entity<BillTransaction>(entity =>
         {
             entity.Property(e => e.Price).HasColumnType("decimal(18,4)");
@@ -63,5 +69,29 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
         });
 
         modelBuilder.Entity<RecurringBillMap>(entity => { entity.ToTable("RecurringBillMaps"); });
+        SeedData(modelBuilder);
+    }
+    private void SeedData(ModelBuilder modelBuilder)
+    {
+        // Seed một Company
+        modelBuilder.Entity<Company>().HasData(
+            new Company { Id = 1, BusinessCurrency = "USD", OffsetUTC = 0 }
+        );
+
+        // Seed một HeadTransaction
+        modelBuilder.Entity<HeadTransaction>().HasData(
+            new HeadTransaction { Id = 1, CompanyId = 1, Name = "Default Vendor Head" }
+        );
+
+        // Seed một Vendor tương ứng
+        modelBuilder.Entity<Vendor>().HasData(
+            new Vendor { Id = 1, HeadTransactionId = 1, CompanyId = 1, VendorName = "Default Vendor", Currency = "USD" }
+        );
+
+        // Seed một Product/Service
+        modelBuilder.Entity<ProductService>().HasData(
+            new ProductService { Id = 1, Name = "General Service" }
+        );
+
     }
 }

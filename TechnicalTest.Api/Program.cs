@@ -13,7 +13,11 @@ builder.Services.AddSwaggerGen();
 
 // Đăng ký DbContext cụ thể
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        sqlOptions => sqlOptions.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName)
+    )
+);
 
 // <<== THÊM DÒNG QUAN TRỌNG NÀY ==>>
 // Khi một service yêu cầu IApplicationDbContext, DI sẽ cung cấp instance của ApplicationDbContext đã được đăng ký ở trên.

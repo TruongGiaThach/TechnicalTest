@@ -11,6 +11,5 @@ namespace TechnicalTest.Domain.Entities
         public int Id { get; set; }
         public int BillId { get; set; }
         public decimal Amount { get; set; }
-        // ... các trường khác
     }
 }
