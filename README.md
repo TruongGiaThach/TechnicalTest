@@ -85,6 +85,7 @@ Run these commands from the root directory of the solution or using the Package 
 ## API Endpoints
 
 The API is organized by features (e.g., Bills, Reports).
+For testing, default company, product service, head transaction and vendor was created with id = 1.
 
 ### Bills API
 
